@@ -1,0 +1,36 @@
+{
+  "name": "claude-code-wechat-webot",
+  "version": "0.1.0",
+  "description": "Standalone third-party Claude Code Channels MCP plugin for WeChat WebOT (webot.stream.v1)",
+  "license": "MIT",
+  "author": "Dalven Istari <dalven.istari@gmail.com>",
+  "type": "module",
+  "bin": {
+    "claude-code-wechat-webot": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "ws": "^8.18.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.0"
+  }
+}
