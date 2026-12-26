@@ -1,5 +1,7 @@
 # WeChat WebOT Claude Code Channels Guide
 
+English | [简体中文](./guide.zh.md) · [Back to README](../README.md)
+
 This guide explains how to connect **Claude Code** (`claude --channels`) to [WeChat WebOT](https://wechatwe.bot) using `claude-code-wechat-webot`. For full platform documentation and API references, see [https://docs.wechatwe.bot](https://docs.wechatwe.bot).
 
 ## Cloud & Local Modes

@@ -1,5 +1,7 @@
 # claude-code-wechat-webot
 
+English | [简体中文](./README.zh.md)
+
 Standalone third-party **Claude Code Channels** (`--channels`) MCP plugin for [WeChat WebOT](https://wechatwe.bot), built on the public `webot.stream.v1` WebSocket protocol.
 
 > Documentation: [https://docs.wechatwe.bot](https://docs.wechatwe.bot) · Guide: [docs/guide.md](./docs/guide.md)
@@ -67,38 +69,6 @@ Or pass credentials via environment variables (`WEBOT_BASE_URL`, `WEBOT_API_KEY`
 ```bash
 claude --channels
 ```
-
----
-
-## 中文说明
-
-`claude-code-wechat-webot` 是面向 [WeChat WebOT](https://wechatwe.bot) 的独立第三方 **Claude Code Channels**（`--channels`）MCP 插件，基于公开的 `webot.stream.v1` 协议实现。
-
-### 核心能力
-
-- 两步式 `webot.stream.v1` 连接（HTTP POST 换取一次性票据 + WebSocket 子协议升级）
-- 收到私聊或 `@chatroom` 群聊消息时发出 `notifications/claude/channel`（支持群 `@` 触发与消息去重）
-- 仅在 MCP 通知发出成功后发送 `ack`
-- 提供工具：`wechat_send_text`、`wechat_send_image`、`wechat_send_file`、`wechat_list_conversations`、`wechat_get_profile`
-- 发送状态为 `202` / `QUEUED` / `MAY_HAVE_SENT` / `UNKNOWN` 时始终使用**同一个 `operationId`** 轮询查询，绝不重复生成新 `operationId` 重发
-- 所有日志严格输出到 `stderr` 并自动脱敏，确保 stdio JSON-RPC 帧纯净
-- POSIX 平台强制配置文件权限 `0600`
-
-### 快速开始
-
-```bash
-# 1. 写入 0600 权限配置文件（云端默认 https://api.wechatwe.bot，本地可传 http://127.0.0.1:28781）
-claude-code-wechat-webot setup \
-  --base-url https://api.wechatwe.bot \
-  --api-key "<your-api-key>" \
-  --device-id "<device-id>" \
-  --account-id "<account-id>"
-
-# 2. 在 Claude Code MCP 配置中注册 wechat-webot 服务后启动：
-claude --channels
-```
-
-更多说明请参阅 [docs/guide.md](./docs/guide.md) 与官方公开文档 [https://docs.wechatwe.bot](https://docs.wechatwe.bot)。
 
 ## License
 
